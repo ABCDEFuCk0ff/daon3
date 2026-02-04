@@ -65,15 +65,15 @@
         }
 
         // 이미 로그인되어 있다면 학습 페이지로 이동 (선택 사항: 자동 이동을 원치 않으면 이 부분 주석 처리)
-        // if (localStorage.getItem('isLoggedIn') || localStorage.getItem('isGuest')) {
-        //     const loginBtn = document.getElementById('google-login-btn');
-        //     if (loginBtn) {
-        //         loginBtn.innerHTML = '로딩 중...';
-        //     }
-        //     setTimeout(() => {
-        //         window.location.href = 'my-page.html';
-        //     }, 1000);
-        // }
+        if (localStorage.getItem('isLoggedIn') || localStorage.getItem('isGuest')) {
+            const loginBtn = document.getElementById('google-login-btn');
+            if (loginBtn) {
+                loginBtn.innerHTML = '로딩 중...';
+            }
+            setTimeout(() => {
+                window.location.href = 'my-page.html';
+            }, 1000);
+        }
 
         // body에 dark-mode 클래스 적용 (css 호환성 위해)
         if (localStorage.getItem('theme') === 'dark') {
@@ -177,6 +177,10 @@
                     // DB 오류가 나더라도 로그인은 성공한 것으로 처리
                     showToast(`${user.displayName}님 환영합니다!`, 'success');
                 }
+
+                setTimeout(() => {
+                    window.location.href = 'my-page.html';
+                }, 1000);
             } else {
                 // 로그아웃 상태 UI 업데이트
                 googleLoginBtn.style.display = 'flex';
